@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BikeTrailer Moscow — велоприцепы для отдыха всей семьёй</title>
+<meta name="description" content="Велоприцепы для детей, вещей и собак в Москве. Подходят к любому велосипеду, складываются, доставка по Москве и области.">
+<meta name="theme-color" content="#F6FBF3">
+<meta property="og:title" content="BikeTrailer Moscow — велоприцепы для всей семьи">
+<meta property="og:description" content="Детские, грузовые прицепы и прицепы для собак. Цепляете к велосипеду и едете за город.">
+<meta property="og:image" content="/images/og.png">
+<link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap">
+<style>
+html,body{margin:0;overflow-x:clip;max-width:100%}
+img{max-width:100%}
+[hidden]{display:none!important}
+:root{
+  --bg:#F6FBF3;--surface:#FFFFFF;--ink:#17212B;--muted:#56606B;--line:#E3ECDF;
+  --green:#16A34A;--green-ink:#FFFFFF;--orange:#FF7A1A;--sun:#FFC531;--sky:#2F8FE0;--sale:#E5374B;
+  color-scheme:light;
+  --f:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:18px;line-height:1.5;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:10px;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0;line-height:1.05}
+.logo svg{flex:none}
+.logo b{font-weight:800;font-size:20px;letter-spacing:-.01em;display:block;white-space:nowrap}
+.logo b i{font-style:normal;color:var(--green)}
+.logo small{display:block;font-size:13px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.pill{font:inherit;font-size:16px;font-weight:600;text-decoration:none;border-radius:999px;padding:9px 16px;background:var(--green);color:#fff;white-space:nowrap}
+
+.hero{position:relative;margin:12px auto 0;max-width:1040px;border-radius:0 0 28px 28px;overflow:hidden;
+  height:clamp(560px,calc(100svh - 150px),760px);background:#CFEFFF}
+@media (max-width:699px) and (max-height:700px){.hero .go{display:none}}
+@media (min-width:700px){.hero{margin:16px auto 0;border-radius:28px;width:calc(100% - 32px);height:700px}.hero .txt{padding-top:36px}.hero h1{font-size:54px}}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.hero.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(255 255 255 / .92) 0%,rgb(255 255 255 / .7) 38%,rgb(255 255 255 / 0) 62%)}
+.hero .txt{position:relative;z-index:1;text-align:center;padding:24px 18px 0;max-width:720px;margin:0 auto}
+.hero h1{font-weight:800;font-size:clamp(32px,8.8vw,60px);line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p{color:#33404C;max-width:34ch;margin:12px auto 0;font-size:17px;line-height:1.45;text-wrap:pretty}
+.hero .go{display:inline-flex;margin-top:16px;font-weight:700;font-size:17px;text-decoration:none;background:var(--orange);color:#fff;border-radius:999px;padding:12px 22px;box-shadow:0 6px 18px rgb(255 122 26 / .35)}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px;font-size:16px}
+.facts span{border-radius:999px;padding:7px 13px;font-weight:500;background:var(--surface);border:1px solid var(--line)}
+.facts span::before{content:"✓ ";color:var(--green);font-weight:800}
+
+section h2{font-weight:800;font-size:clamp(28px,7vw,40px);letter-spacing:-.015em;margin:52px 0 18px;line-height:1.1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{flex:none;font:inherit;font-size:17px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+
+.grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media (min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+@media (min-width:940px){.grid{grid-template-columns:repeat(3,1fr)}}
+.empty{color:var(--muted);padding:24px 0}
+.card{display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;background:var(--surface);
+  border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;padding:0;transition:transform .2s;box-shadow:0 8px 24px rgb(22 163 74 / .08)}
+.card:active{transform:scale(.985)}
+.pic{position:relative;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(180deg,#E3F4FF,#F2FBEE 70%,#DDF2D6 70%);display:grid;place-items:center}
+.pic svg{width:74%;height:auto}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic .note{position:absolute;left:10px;bottom:10px;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted);background:var(--surface);border-radius:6px;padding:3px 7px}
+.pic .count{position:absolute;right:10px;bottom:10px;font-size:13px;background:rgb(0 0 0 / .55);color:#fff;border-radius:6px;padding:2px 7px}
+.badge{position:absolute;top:10px;left:10px;background:var(--sale);color:#fff;font-size:14px;font-weight:700;border-radius:8px;padding:4px 9px;z-index:1}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.name{font-size:23px;font-weight:700;line-height:1.15;margin:0}
+.spec{font-size:16px;color:var(--muted)}
+.price{margin-top:auto;padding-top:8px;display:flex;align-items:baseline;gap:10px;font-variant-numeric:tabular-nums}
+.price b{font-size:24px;font-weight:800;color:var(--ink)}
+.price s{color:var(--muted);font-size:16px}
+
+.why{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media (min-width:860px){.why{grid-template-columns:repeat(4,1fr)}}
+.why div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.why i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;font-style:normal;font-size:24px;margin-bottom:10px}
+.why div:nth-child(1) i{background:#E3F6EA}.why div:nth-child(2) i{background:#FFF1D6}.why div:nth-child(3) i{background:#E4EEFF}.why div:nth-child(4) i{background:#FFE6E9}
+.why b{display:block;font-size:18px;line-height:1.25}
+.why span{display:block;color:var(--muted);font-size:16px;margin-top:4px;line-height:1.4}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:s}
+@media (min-width:620px){.steps{grid-template-columns:1fr 1fr}}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;border-top:1px solid var(--line);padding-top:14px}
+.steps li::before{content:counter(s);font-weight:800;font-size:30px;line-height:1;color:var(--orange)}
+.steps b{display:block;font-weight:700}
+.steps span{color:var(--muted);font-size:17px}
+.contacts{display:grid;gap:0;margin:0 0 24px}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-block:12px}
+.row dt{color:var(--muted)}
+.row dd{margin:0;font-weight:600}
+footer{font-size:14px;color:var(--muted);padding-block:16px 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer .owner{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bar .inner{max-width:1040px;margin:0 auto;display:flex;gap:10px}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;font-size:18px;
+  text-decoration:none;border-radius:14px;padding:14px 16px;border:1px solid var(--green);cursor:pointer}
+.btn.primary{background:var(--green);color:var(--green-ink)}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn.tg{flex:0 0 auto;background:#2AABEE;border-color:#2AABEE;color:#fff;padding-inline:18px}
+.btn.danger{background:transparent;color:var(--sale);border-color:var(--sale)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sm{flex:0 0 auto;padding:9px 14px;font-size:16px;border-radius:10px}
+.btn.edit{flex:0 0 auto;width:54px;padding:0}
+
+dialog.sheet{border:0;padding:0;margin:auto auto 0;width:100%;max-width:640px;max-height:92vh;border-radius:22px 22px 0 0;background:var(--surface);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgb(10 20 14 / .5)}
+@media (min-width:700px){dialog.sheet{margin:auto;border-radius:22px}}
+dialog#login{margin:max(24px,env(safe-area-inset-top)) auto auto;width:calc(100% - 32px);max-width:440px;border-radius:20px}
+.gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gallery::-webkit-scrollbar{display:none}
+.gallery .pic{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/11}
+.dots{display:flex;justify-content:center;gap:6px;padding-top:10px}
+.dots:empty{display:none}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--ink)}
+.sheet .in{padding:18px max(18px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:14px}
+.sheet h3{font-weight:800;font-size:28px;margin:0;line-height:1.1}
+.sheet p{margin:0;color:var(--muted);white-space:pre-line}
+.sheet dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:17px}
+.sheet dt{color:var(--muted)}
+.sheet dd{margin:0;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.close{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);font-size:24px;cursor:pointer;box-shadow:0 2px 10px rgb(0 0 0 / .15)}
+
+/* ===== admin ===== */
+dialog.adm{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--bg);color:var(--ink)}
+@media (min-width:760px){dialog.adm{margin:auto;max-width:720px;height:92vh;border-radius:20px}}
+.adm .frame{display:flex;flex-direction:column;height:100%}
+.adm header{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.adm header h2{font-weight:800;font-size:22px;margin:0;flex:1}
+.adm .x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+.tabs{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--surface);overflow-x:auto}
+.tabs button{font:inherit;font-size:17px;border:0;background:transparent;color:var(--muted);padding:8px 12px;border-radius:8px;cursor:pointer;flex:none}
+.tabs button[aria-selected="true"]{background:var(--bg);color:var(--ink);font-weight:700}
+.adm main{flex:1;overflow:auto;padding:16px 16px 24px}
+.adm .foot{display:flex;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
+.adm .foot .msg{flex:1;font-size:15px;color:var(--muted);line-height:1.3}
+.adm .foot .msg.warn{color:var(--orange)}
+.adm .foot .msg.err{color:var(--sale)}
+.adm .foot .btn{flex:0 0 auto}
+.list{display:grid;gap:10px;margin-bottom:16px}
+.item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px}
+.item.off{opacity:.55}
+.item .th{width:56px;height:56px;border-radius:8px;overflow:hidden;background:#EAF6E6;display:grid;place-items:center}
+.item .th img{width:100%;height:100%;object-fit:cover}
+.item .th svg{width:90%}
+.item .t{min-width:0}
+.item .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.item .t span{font-size:15px;color:var(--muted)}
+.item .ops{display:flex;gap:4px}
+.ib{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:17px;cursor:pointer}
+.ib:disabled{opacity:.35}
+.fld{display:grid;gap:6px;margin-bottom:14px;align-content:start}
+.fld > span{font-size:15px;color:var(--muted)}
+.fld small{font-size:14px;color:var(--muted)}
+.fld input,.fld textarea,.fld select{font:inherit;font-size:18px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+.fld textarea{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:17px}
+.chk input{width:20px;height:20px;accent-color:var(--green)}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-bottom:8px}
+.ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .main{position:absolute;left:4px;top:4px;font-size:11px;font-weight:700;background:var(--green);color:#fff;border-radius:4px;padding:1px 5px}
+.ph .pops{position:absolute;right:4px;bottom:4px;display:flex;gap:4px}
+.ph .pops button{width:28px;height:28px;border-radius:6px;border:0;background:rgb(0 0 0 / .6);color:#fff;font-size:15px;cursor:pointer}
+.add-ph{aspect-ratio:1;border-radius:10px;border:1.5px dashed var(--green);display:grid;place-items:center;text-align:center;font-size:15px;color:var(--green);cursor:pointer;padding:6px}
+.add-ph input{display:none}
+.back{font:inherit;font-size:17px;border:0;background:transparent;color:var(--green);padding:0 0 14px;cursor:pointer}
+.hint{font-size:15px;color:var(--muted);margin:0 0 14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function(){
+let SAVED = null;
+const CATS = {kids:"Детские", stroller:"2 в 1 с коляской", cargo:"Грузовые", pet:"Для собак", other:"Другое"};
+
+/* Small drawings of a trailer, shown until the owner adds a photo */
+function art(cat){
+  const wheel = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#24292F" stroke-width="5"/><path d="M${x} ${y-r}V${y+r}M${x-r} ${y}H${x+r}" stroke="#9AA4AE" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="3.5" fill="#24292F"/>`;
+  const bar = `<path d="M152 92L192 86" stroke="#3A3F47" stroke-width="5" stroke-linecap="round"/>`;
+  const flag = `<path d="M36 96L26 18" stroke="#3A3F47" stroke-width="2.5"/><path d="M26 18L58 26L28 38Z" fill="#FF7A1A"/>`;
+  const body = {
+    kids: `<path d="M156 100L146 44Q140 22 110 22L58 22Q38 22 38 42V100Z" fill="#16A34A"/><path d="M138 52Q134 34 110 34H62Q50 34 50 46V70H138Z" fill="#E9FFF0"/><circle cx="104" cy="56" r="11" fill="#F2C29B"/><path d="M92 53Q93 41 104 41Q116 41 116 53Z" fill="#FFC531"/>`,
+    stroller: `<path d="M156 100L146 44Q140 22 110 22L58 22Q38 22 38 42V100Z" fill="#2F8FE0"/><path d="M138 52Q134 34 110 34H62Q50 34 50 46V70H138Z" fill="#EAF4FF"/><circle cx="96" cy="56" r="11" fill="#F2C29B"/><circle cx="120" cy="58" r="9" fill="#F2C29B"/><path d="M38 40L18 30" stroke="#3A3F47" stroke-width="5" stroke-linecap="round"/>`,
+    cargo: `<rect x="40" y="46" width="116" height="54" rx="8" fill="#3A3F47"/><rect x="48" y="38" width="100" height="14" rx="5" fill="#FF7A1A"/><path d="M60 64H136M60 78H136" stroke="#5B636C" stroke-width="3"/>`,
+    pet: `<path d="M156 100L150 40Q148 26 132 26H58Q40 26 40 44V100Z" fill="#FF7A1A"/><rect x="54" y="38" width="84" height="40" rx="8" fill="#FFF3E6"/><path d="M84 48l-6-12 12 7M112 48l6-12-12 7" fill="#A86B3C"/><ellipse cx="98" cy="58" rx="16" ry="13" fill="#C88A55"/><circle cx="92" cy="56" r="2" fill="#222"/><circle cx="104" cy="56" r="2" fill="#222"/><ellipse cx="98" cy="63" rx="4" ry="3" fill="#222"/>`
+  };
+  return `<svg viewBox="0 0 210 140" aria-hidden="true">${flag}${bar}${body[cat] || body.cargo}<rect x="38" y="96" width="118" height="6" rx="3" fill="#24292F" opacity=".25"/>${wheel(98, 108, 24)}${cat === "stroller" ? wheel(12, 120, 10) : ""}</svg>`;
+}
+const LOGO = `<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#16A34A"/><circle cx="12" cy="26" r="6" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="28" cy="26" r="6" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M12 26l6-10h8l2 10M18 16l-2-3h-3" fill="none" stroke="#FFC531" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => Number(n||0).toLocaleString("ru-RU").replace(/\s/g," ") + " ₽";
+const clone = o => JSON.parse(JSON.stringify(o));
+
+/* ===================== public site ===================== */
+function renderSite(S){
+  const C = S.config, T = S.texts;
+  const waNum = String(C.whatsapp || "").replace(/\D/g,"");
+  const wa = text => waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(text)}` : (C.telegram ? tg() : (C.phone ? "tel:" + C.phone.replace(/[^\d+]/g,"") : "#contacts"));
+  const tgUser = String(C.telegram || "").replace(/^@|^https?:\/\/t\.me\//, "").trim();
+  const tg = () => `https://t.me/${encodeURIComponent(tgUser)}`;
+  const visible = S.products.filter(p => !p.hidden);
+  const picHTML = (p, i=0) => p.photos && p.photos[i]
+    ? `<img src="${esc(p.photos[i])}" alt="${esc(p.name)}" loading="lazy">`
+    : `${art(p.cat)}<span class="note">ФОТО СКОРО</span>`;
+  const priceHTML = p => `<b>${fmt(p.price)}</b>${p.old ? `<s>${fmt(p.old)}</s>` : ""}`;
+  const title = esc(T.title).replace(/\*(.+?)\*/g, "<em>$1</em>");
+  const mainBtn = waNum && tgUser ? "WhatsApp" : waNum ? "Написать в WhatsApp" : (tgUser ? "Написать в Telegram" : "Позвонить");
+
+  $("#app").innerHTML = `
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">${LOGO}<span><b>Bike<i>Trailer</i></b><small>Moscow</small></span></a>
+  ${C.phone ? `<a class="pill" href="tel:${esc(C.phone.replace(/[^\d+]/g,""))}">Позвонить</a>` : ""}
+</div></header>
+<section class="hero${C.heroPhoto ? " photo" : ""}" id="top">
+  <img class="scene" src="${esc(C.heroPhoto || "/images/hero.svg")}" alt="Велосипед с прицепом на прогулке за городом">
+  <div class="txt">
+    <h1>${title}</h1>
+    ${T.lead ? `<p>${esc(T.lead)}</p>` : ""}
+    <a class="go" href="#catalog">Смотреть прицепы</a>
+  </div>
+</section>
+<main class="wrap">
+  <div class="facts">${(T.facts||[]).filter(Boolean).map(f => `<span>${esc(f)}</span>`).join("")}</div>
+  <section id="catalog">
+    <h2>Наши прицепы</h2>
+    <nav class="chips" id="chips" aria-label="Виды прицепов"></nav>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section>
+    <h2>Почему с прицепом удобно</h2>
+    <div class="why">
+      <div><i>🛡️</i><b>Безопасно для детей</b><span>Ремни, рама-каркас, флажок и светоотражатели.</span></div>
+      <div><i>🚲</i><b>К любому велосипеду</b><span>Сцепка крепится к заднему колесу за пару минут.</span></div>
+      <div><i>🧳</i><b>Складывается</b><span>Помещается в багажник машины и на балкон.</span></div>
+      <div><i>🌳</i><b>Весь день на природе</b><span>Дети, еда, вещи и собака едут с вами.</span></div>
+    </div>
+  </section>
+  <section>
+    <h2>Как купить</h2>
+    <ol class="steps">
+      <li><div><b>Напишите нам</b><span>Выберите прицеп на сайте или спросите совета.</span></div></li>
+      <li><div><b>Подберём под вас</b><span>Подскажем, подойдёт ли к вашему велосипеду, и выберем цвет.</span></div></li>
+      <li><div><b>Доставим</b><span>${esc(C.delivery || "Привезём в удобное время.")}</span></div></li>
+      <li><div><b>Покажем и проверим</b><span>Соберём прицеп и прицепим к велосипеду. Оплата при получении.</span></div></li>
+    </ol>
+  </section>
+  <section id="contacts">
+    <h2>Контакты</h2>
+    <dl class="contacts">
+      ${C.phone ? `<div class="row"><dt>Телефон</dt><dd><a href="tel:${esc(C.phone.replace(/[^\d+]/g,""))}">${esc(C.phone)}</a></dd></div>` : ""}
+      ${waNum ? `<div class="row"><dt>WhatsApp</dt><dd><a href="${wa("Здравствуйте! Пишу с сайта BikeTrailer Moscow.")}" target="_blank" rel="noopener">Написать</a></dd></div>` : ""}
+      ${tgUser ? `<div class="row"><dt>Telegram</dt><dd><a href="${tg()}" target="_blank" rel="noopener">@${esc(tgUser)}</a></dd></div>` : ""}
+      ${C.city || C.address ? `<div class="row"><dt>Где мы</dt><dd>${esc([C.city, C.address].filter(Boolean).join(", "))}</dd></div>` : ""}
+      ${C.hours ? `<div class="row"><dt>Время работы</dt><dd>${esc(C.hours)}</dd></div>` : ""}
+      ${C.delivery ? `<div class="row"><dt>Доставка</dt><dd>${esc(C.delivery)}</dd></div>` : ""}
+    </dl>
+  </section>
+  <footer><span>${esc(T.footer || "")}</span><a class="owner" href="#admin">Вход для владельца</a></footer>
+</main>
+<div class="bar"><div class="inner">
+  <a class="btn primary" href="${wa("Здравствуйте! Пишу с сайта BikeTrailer Moscow, хочу узнать про велоприцепы.")}" target="_blank" rel="noopener">${mainBtn}</a>
+  ${waNum && tgUser ? `<a class="btn tg" href="${tg()}" target="_blank" rel="noopener" aria-label="Telegram">Telegram</a>` : ""}
+  <button class="btn ghost edit" id="admBtn" hidden aria-label="Управление сайтом" title="Управление сайтом"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+</div></div>
+<dialog class="sheet" id="sheet" aria-labelledby="sTitle">
+  <div style="position:relative"><div class="gallery" id="sGal"></div><div class="dots" id="sDots"></div>
+  <button class="close" id="sClose" aria-label="Закрыть">×</button></div>
+  <div class="in">
+    <h3 id="sTitle"></h3><div class="price" id="sPrice"></div><p id="sDesc"></p><dl id="sSpec"></dl>
+    <div id="sColWrap"><div class="spec" style="margin-bottom:8px">ЦВЕТ</div><div class="opts" id="sCols"></div></div>
+    <a class="btn primary" id="sOrder" href="#" target="_blank" rel="noopener">Заказать</a>
+  </div>
+</dialog>`;
+
+  let current = "all";
+  const used = new Set(visible.map(p => p.cat));
+  const chips = $("#chips");
+  const cats = [["all","Все"], ...Object.entries(CATS).filter(([k]) => used.has(k))];
+  chips.hidden = cats.length < 3;
+  cats.forEach(([k, label]) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = label; b.setAttribute("aria-pressed", k === current);
+    b.onclick = () => { current = k; chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b)); grid(); };
+    chips.appendChild(b);
+  });
+
+  function grid(){
+    const g = $("#grid"); g.innerHTML = "";
+    const list = visible.filter(p => current === "all" || p.cat === current);
+    if (!list.length) { g.innerHTML = '<p class="empty">Скоро здесь появятся прицепы.</p>'; return; }
+    list.forEach(p => {
+      const c = document.createElement("button");
+      c.className = "card";
+      const n = (p.photos||[]).length;
+      c.innerHTML = `<div class="pic">${picHTML(p)}${p.old ? '<span class="badge">СКИДКА</span>' : ""}${n > 1 ? `<span class="count">1/${n}</span>` : ""}</div>
+        <div class="body"><h3 class="name">${esc(p.name)}</h3>
+        <div class="spec">${[p.seats, p.load, CATS[p.cat] && !p.seats ? CATS[p.cat].toLowerCase() : ""].filter(Boolean).map(esc).join(" · ")}</div>
+        <div class="price">${priceHTML(p)}</div></div>`;
+      c.onclick = () => openSheet(p);
+      g.appendChild(c);
+    });
+  }
+  grid();
+
+  const sheet = $("#sheet");
+  function openSheet(p){
+    const n = Math.max(1, (p.photos||[]).length);
+    const gal = $("#sGal");
+    gal.innerHTML = Array.from({length:n}, (_, i) => `<div class="pic">${picHTML(p, i)}${i === 0 && p.old ? '<span class="badge">СКИДКА</span>' : ""}</div>`).join("");
+    gal.scrollLeft = 0;
+    const dots = $("#sDots");
+    dots.innerHTML = n > 1 ? Array.from({length:n}, (_, i) => `<i class="${i ? "" : "on"}"></i>`).join("") : "";
+    gal.onscroll = () => { const i = Math.round(gal.scrollLeft / gal.clientWidth); dots.querySelectorAll("i").forEach((d, j) => d.className = j === i ? "on" : ""); };
+    $("#sTitle").textContent = p.name;
+    $("#sPrice").innerHTML = priceHTML(p);
+    $("#sDesc").textContent = p.desc || "";
+    $("#sSpec").innerHTML = [["Вид", CATS[p.cat]], ["Мест", p.seats], ["Нагрузка", p.load], ["Вес прицепа", p.weight]]
+      .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+    const box = $("#sCols"); box.innerHTML = "";
+    const cols = (p.colors||[]).filter(Boolean);
+    $("#sColWrap").hidden = !cols.length;
+    let chosen = cols[0];
+    const order = $("#sOrder");
+    order.textContent = waNum ? "Заказать в WhatsApp" : tgUser ? "Заказать в Telegram" : "Позвонить и заказать";
+    const upd = () => order.href = wa(`Здравствуйте! Хочу заказать велоприцеп ${p.name}${chosen ? `, цвет: ${chosen}` : ""}. Цена на сайте ${fmt(p.price)}.`);
+    cols.forEach((s, i) => {
+      const b = document.createElement("button"); b.className = "chip"; b.textContent = s;
+      b.setAttribute("aria-pressed", i === 0);
+      b.onclick = () => { chosen = s; box.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b)); upd(); };
+      box.appendChild(b);
+    });
+    upd();
+    sheet.showModal();
+  }
+  $("#sClose").onclick = () => sheet.close();
+  sheet.addEventListener("click", e => { if (e.target === sheet) sheet.close(); });
+}
+/* ===================== admin (password, see netlify/functions) ===================== */
+const KEY = "biketrailer-admin";
+let PW = "";
+try { PW = localStorage.getItem(KEY) || ""; } catch (e) {}
+const remember = pw => { PW = pw; try { localStorage.setItem(KEY, pw); } catch (e) {} };
+function forget(){ PW = ""; try { localStorage.removeItem(KEY); } catch (e) {} }
+
+async function api(path, opts = {}){
+  const r = await fetch(path, {...opts, headers: {...(opts.headers || {}), authorization: "Bearer " + PW}});
+  let data = {};
+  try { data = await r.json(); } catch (e) {}
+  if (r.status === 401) { forget(); throw {code: "auth"}; }
+  if (!r.ok) throw {code: data.error || ("http_" + r.status)};
+  return data;
+}
+
+const ASSETS = {
+  upload: async blob => {
+    const r = await api("/api/upload", {method: "POST", body: blob, headers: {"content-type": blob.type || "image/jpeg"}});
+    return {id: r.url};
+  }
+};
+
+function showAdminButton(){
+  const b = $("#admBtn");
+  if (!b) return;
+  b.hidden = false;
+  b.onclick = openAdmin;
+}
+
+function askPassword(){
+  let dlg = $("#login");
+  if (!dlg) {
+    dlg = document.createElement("dialog");
+    dlg.className = "sheet"; dlg.id = "login";
+    dlg.innerHTML = `<form class="in" method="dialog" id="lgForm">
+      <h3>Вход для владельца</h3>
+      <label class="fld"><span>Пароль</span><input type="password" id="lgPw" autocomplete="current-password" required></label>
+      <p id="lgErr" style="color:var(--sale)"></p>
+      <div style="display:flex;gap:10px"><button class="btn primary" id="lgGo">Войти</button><button class="btn ghost" type="button" id="lgNo">Отмена</button></div>
+    </form>`;
+    document.body.appendChild(dlg);
+    $("#lgNo").onclick = () => dlg.close();
+    $("#lgForm").onsubmit = async e => {
+      e.preventDefault();
+      const pw = $("#lgPw").value.trim();
+      $("#lgGo").disabled = true; $("#lgErr").textContent = "";
+      try {
+        const r = await fetch("/api/login", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({password: pw})});
+        if (!r.ok) throw new Error(r.status === 401 ? "Неверный пароль." : "Сервер недоступен, попробуйте позже.");
+        remember(pw); dlg.close(); showAdminButton(); openAdmin();
+      } catch (err) { $("#lgErr").textContent = err.message || "Ошибка входа."; }
+      $("#lgGo").disabled = false;
+    };
+  }
+  $("#lgPw").value = "";
+  $("#lgErr").textContent = "";
+  dlg.showModal();
+}
+
+let D = null, tab = "products", editing = null, dirty = false, busy = false;
+
+function openAdmin(){
+  if (!dirty) { D = clone(SAVED); tab = "products"; editing = null; }
+  let dlg = $("#adm");
+  if (!dlg) {
+    dlg = document.createElement("dialog");
+    dlg.className = "adm"; dlg.id = "adm";
+    dlg.innerHTML = `<div class="frame">
+      <header><h2>Управление сайтом</h2><button class="btn ghost sm" id="admOut">Выйти</button><button class="x" id="admX" aria-label="Закрыть">×</button></header>
+      <div class="tabs" role="tablist">
+        <button data-t="products" role="tab">Товары</button>
+        <button data-t="contacts" role="tab">Контакты</button>
+        <button data-t="texts" role="tab">Тексты и фото</button>
+      </div>
+      <main id="admBody"></main>
+      <div class="foot"><div class="msg" id="admMsg"></div><button class="btn primary" id="admSave" disabled>Опубликовать</button></div>
+    </div>`;
+    document.body.appendChild(dlg);
+    dlg.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { tab = b.dataset.t; editing = null; draw(); });
+    $("#admX").onclick = closeAdmin;
+    dlg.addEventListener("cancel", e => { e.preventDefault(); closeAdmin(); });
+    $("#admSave").onclick = save;
+    $("#admOut").onclick = () => { if (dirty && !confirm("Изменения не опубликованы. Выйти?")) return; forget(); dlg.close(); renderSite(SAVED); };
+  }
+  draw();
+  dlg.showModal();
+}
+
+function closeAdmin(){
+  if (busy) return;
+  if (dirty && !confirm("Изменения не опубликованы. Закрыть и отменить их?")) return;
+  dirty = false;
+  $("#adm").close();
+}
+
+function mark(){
+  dirty = true;
+  status("Есть изменения. Нажмите «Опубликовать», чтобы их увидели покупатели.", "warn");
+  $("#admSave").disabled = false;
+}
+function status(text, kind=""){ const m = $("#admMsg"); m.textContent = text; m.className = "msg " + kind; }
+
+function draw(){
+  document.querySelectorAll("#adm .tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.t === tab));
+  const body = $("#admBody");
+  if (!dirty) { status("Покупатели увидят изменения после публикации."); $("#admSave").disabled = true; }
+  if (tab === "products") editing === null ? drawList(body) : drawEditor(body, editing);
+  if (tab === "contacts") drawForm(body, D.config, [
+    ["whatsapp", "Номер WhatsApp", "Только цифры, с кодом страны: 79161234567. Пусто — кнопки WhatsApp не будет.", "tel"],
+    ["telegram", "Telegram", "Имя пользователя без @. Можно оставить пустым.", "text"],
+    ["phone", "Телефон на сайте", "Как показывать: +7 916 123 45 67", "tel"],
+    ["city", "Город", "", "text"],
+    ["address", "Адрес или пункт выдачи", "Можно оставить пустым", "text"],
+    ["hours", "Время работы", "", "text"],
+    ["delivery", "Доставка", "Одна строка, например: Доставка по Москве и области", "text"]
+  ]);
+  if (tab === "texts") drawTexts(body);
+  body.scrollTop = 0;
+}
+
+function drawForm(body, obj, fields){
+  body.innerHTML = fields.map(([k, label, hint, type]) =>
+    `<label class="fld"><span>${label}</span><input data-k="${k}" type="${type}" value="${esc(obj[k])}">${hint ? `<small>${hint}</small>` : ""}</label>`).join("");
+  body.querySelectorAll("input").forEach(i => i.oninput = () => { obj[i.dataset.k] = i.value.trim(); mark(); });
+}
+
+function drawTexts(body){
+  const T = D.texts;
+  body.innerHTML = `
+    <label class="fld"><span>Заголовок</span><textarea data-k="title" style="min-height:70px">${esc(T.title)}</textarea><small>Слово в *звёздочках* будет выделено цветом.</small></label>
+    <label class="fld"><span>Текст под заголовком</span><textarea data-k="lead">${esc(T.lead)}</textarea></label>
+    <label class="fld"><span>Плашки под текстом</span><input data-k="facts" value="${esc((T.facts||[]).join(", "))}"><small>Через запятую.</small></label>
+    <label class="fld"><span>Подпись внизу страницы</span><input data-k="footer" value="${esc(T.footer)}"></label>
+    <div class="fld"><span>Фото на главном экране</span>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <img src="${esc(D.config.heroPhoto || "/images/hero.svg")}" alt="" style="width:120px;height:80px;border-radius:10px;object-fit:cover;border:1px solid var(--line)">
+        <label class="btn ghost sm">${D.config.heroPhoto ? "Заменить" : "Загрузить фото"}<input type="file" accept="image/*" hidden id="heroIn"></label>
+        ${D.config.heroPhoto ? '<button class="btn danger sm" id="heroRm">Вернуть рисунок</button>' : ""}
+      </div>
+      <small>Лучше горизонтальное фото: прицеп с велосипедом на природе, сверху побольше неба — там будет заголовок.</small>
+    </div>`;
+  const hi = $("#heroIn");
+  hi.onchange = async () => {
+    const f = hi.files[0]; if (!f) return;
+    status("Загружаю фото…");
+    try { const r = await ASSETS.upload(await shrink(f)); D.config.heroPhoto = r.id; mark(); draw(); }
+    catch (e) { status("Не удалось загрузить фото.", "err"); }
+  };
+  const hr = $("#heroRm");
+  if (hr) hr.onclick = () => { D.config.heroPhoto = ""; mark(); draw(); };
+  body.querySelectorAll("[data-k]").forEach(i => i.oninput = () => {
+    T[i.dataset.k] = i.dataset.k === "facts" ? i.value.split(",").map(s => s.trim()).filter(Boolean) : i.value;
+    mark();
+  });
+}
+
+function thumb(p){ return p.photos && p.photos[0] ? `<img src="${esc((p.photos[0]))}" alt="">` : art(p.cat); }
+
+function drawList(body){
+  const P = D.products;
+  body.innerHTML = `<p class="hint">Нажмите ✎, чтобы изменить товар. Стрелки меняют порядок на сайте.</p>
+    <div class="list">${P.map((p, i) => `
+      <div class="item${p.hidden ? " off" : ""}">
+        <div class="th">${thumb(p)}</div>
+        <div class="t"><b>${esc(p.name) || "Без названия"}</b><span>${fmt(p.price)}${p.hidden ? " · скрыт" : ""}${p.old ? " · скидка" : ""}</span></div>
+        <div class="ops">
+          <button class="ib" data-up="${i}" ${i ? "" : "disabled"} aria-label="Выше">↑</button>
+          <button class="ib" data-dn="${i}" ${i < P.length - 1 ? "" : "disabled"} aria-label="Ниже">↓</button>
+          <button class="ib" data-ed="${i}" aria-label="Изменить">✎</button>
+        </div>
+      </div>`).join("")}</div>
+    <button class="btn ghost" id="addP" style="width:100%">+ Добавить товар</button>`;
+  body.querySelectorAll("[data-up]").forEach(b => b.onclick = () => { const i = +b.dataset.up; [P[i-1], P[i]] = [P[i], P[i-1]]; mark(); draw(); });
+  body.querySelectorAll("[data-dn]").forEach(b => b.onclick = () => { const i = +b.dataset.dn; [P[i+1], P[i]] = [P[i], P[i+1]]; mark(); draw(); });
+  body.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { editing = +b.dataset.ed; draw(); });
+  $("#addP").onclick = () => {
+    P.push({id: "p" + Date.now().toString(36), cat: "kids", name: "", price: 0, seats: "", load: "", weight: "", colors: [], desc: "", photos: []});
+    editing = P.length - 1; mark(); draw();
+  };
+}
+
+function drawEditor(body, idx){
+  const p = D.products[idx];
+  body.innerHTML = `
+    <button class="back" id="bk">← Все товары</button>
+    <div class="fld"><span>Фото</span>
+      <div class="photos" id="phs"></div>
+      <small>Первое фото показывается в каталоге.${ASSETS ? "" : " Загрузка фото недоступна в этом окне."}</small>
+    </div>
+    <label class="fld"><span>Название</span><input data-k="name" value="${esc(p.name)}" placeholder="«Семейный» на двоих"></label>
+    <label class="fld"><span>Вид прицепа</span><select data-k="cat">${Object.entries(CATS).map(([k, l]) => `<option value="${k}"${k === p.cat ? " selected" : ""}>${l}</option>`).join("")}</select></label>
+    <div class="two">
+      <label class="fld"><span>Цена, ₽</span><input data-k="price" type="number" inputmode="numeric" min="0" value="${p.price || ""}"></label>
+      <label class="fld"><span>Старая цена, ₽</span><input data-k="old" type="number" inputmode="numeric" min="0" value="${p.old || ""}"><small>Для скидки, иначе пусто</small></label>
+    </div>
+    <div class="two">
+      <label class="fld"><span>Мест</span><input data-k="seats" value="${esc(p.seats)}" placeholder="2 ребёнка"></label>
+      <label class="fld"><span>Нагрузка</span><input data-k="load" value="${esc(p.load)}" placeholder="до 40 кг"></label>
+    </div>
+    <div class="two">
+      <label class="fld"><span>Вес прицепа</span><input data-k="weight" value="${esc(p.weight)}" placeholder="12 кг"></label>
+      <label class="fld"><span>Цвета</span><input data-k="colors" value="${esc((p.colors||[]).join(", "))}" placeholder="Зелёный, Синий"><small>Через запятую</small></label>
+    </div>
+    <label class="fld"><span>Описание</span><textarea data-k="desc">${esc(p.desc)}</textarea></label>
+    <label class="chk"><input type="checkbox" data-k="hidden"${p.hidden ? " checked" : ""}> Скрыть с сайта (нет в наличии)</label>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <button class="btn ghost" id="done">Готово</button>
+      <button class="btn danger sm" id="del">Удалить</button>
+    </div>`;
+  body.querySelectorAll("[data-k]").forEach(i => {
+    const ev = i.type === "checkbox" || i.tagName === "SELECT" ? "onchange" : "oninput";
+    i[ev] = () => {
+      const k = i.dataset.k;
+      if (k === "price") p.price = Math.max(0, Math.round(+i.value || 0));
+      else if (k === "old") { const v = Math.round(+i.value || 0); if (v > 0) p.old = v; else delete p.old; }
+      else if (k === "colors") p.colors = i.value.split(",").map(s => s.trim()).filter(Boolean);
+      else if (k === "hidden") { if (i.checked) p.hidden = true; else delete p.hidden; }
+      else p[k] = i.value;
+      mark();
+    };
+  });
+  $("#bk").onclick = $("#done").onclick = () => { editing = null; draw(); };
+  $("#del").onclick = () => {
+    if (!confirm(`Удалить «${p.name || "товар"}»?`)) return;
+    D.products.splice(idx, 1); editing = null; mark(); draw();
+  };
+  drawPhotos(p);
+}
+
+function drawPhotos(p){
+  const box = $("#phs");
+  p.photos = p.photos || [];
+  box.innerHTML = p.photos.map((ph, i) => `
+    <div class="ph"><img src="${esc((ph))}" alt="">${i === 0 ? '<span class="main">ГЛАВНОЕ</span>' : ""}
+      <div class="pops">${i ? `<button data-first="${i}" aria-label="Сделать главным">★</button>` : ""}<button data-rm="${i}" aria-label="Убрать">✕</button></div>
+    </div>`).join("") +
+    (ASSETS ? `<label class="add-ph"><input type="file" accept="image/*" multiple id="phIn"><span>+ Добавить фото</span></label>` : "");
+  box.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { p.photos.splice(+b.dataset.rm, 1); mark(); drawPhotos(p); });
+  box.querySelectorAll("[data-first]").forEach(b => b.onclick = () => { const [x] = p.photos.splice(+b.dataset.first, 1); p.photos.unshift(x); mark(); drawPhotos(p); });
+  const inp = $("#phIn");
+  if (inp) inp.onchange = async () => {
+    const files = [...inp.files]; if (!files.length) return;
+    const label = inp.nextElementSibling;
+    busy = true; $("#admSave").disabled = true;
+    let ok = 0;
+    for (const [n, f] of files.entries()) {
+      label.textContent = `Загрузка ${n + 1}/${files.length}…`;
+      try {
+        const r = await ASSETS.upload(await shrink(f));
+        p.photos.push(r.id); ok++;
+      } catch (e) {
+        status(e && e.code === "not_granted" ? "Нет разрешения на загрузку фото." : "Не удалось загрузить фото" + (e && e.code ? ` (${e.code})` : "") + ".", "err");
+      }
+    }
+    busy = false;
+    if (ok) mark(); else $("#admSave").disabled = !dirty;
+    drawPhotos(p);
+  };
+}
+
+/* Resize phone photos to max 1600px JPEG before upload */
+async function shrink(file){
+  try {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    if (k === 1 && file.size < 900000) return file;
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error("resize")), "image/jpeg", 0.85));
+  } catch (e) { return file; }
+}
+
+async function save(){
+  if (busy || !dirty) return;
+  for (const p of D.products) {
+    if (!p.name.trim()) { tab = "products"; editing = D.products.indexOf(p); draw(); status("У товара нет названия.", "err"); return; }
+  }
+  busy = true; $("#admSave").disabled = true; status("Публикую…");
+  try {
+    await api("/api/content", {method: "PUT", headers: {"content-type": "application/json"}, body: JSON.stringify(D)});
+    SAVED = clone(D); dirty = false; busy = false;
+    renderSite(SAVED); showAdminButton();
+    status("Опубликовано. Покупатели уже видят изменения.");
+  } catch (e) {
+    busy = false;
+    if (e.code === "auth") { $("#adm").close(); status(""); alert("Сессия закончилась. Войдите ещё раз, изменения сохранены в окне."); askPassword(); return; }
+    status("Не получилось опубликовать" + (e.code ? ` (${e.code})` : "") + ". Попробуйте ещё раз.", "err");
+    $("#admSave").disabled = false;
+  }
+}
+
+/* ===================== start ===================== */
+async function load(){
+  for (const url of ["/api/content", "/content/site.json"]) {
+    try { const r = await fetch(url, {cache: "no-cache"}); if (r.ok) return await r.json(); } catch (e) {}
+  }
+  throw new Error("load");
+}
+load().then(S => {
+  SAVED = S; renderSite(S);
+  if (PW) showAdminButton();
+  const fromHash = () => { if (location.hash !== "#admin") return; history.replaceState(null, "", location.pathname); PW ? (showAdminButton(), openAdmin()) : askPassword(); };
+  fromHash();
+  addEventListener("hashchange", fromHash);
+}).catch(() => { $("#app").innerHTML = '<p class="wrap" style="padding:40px 16px">Не удалось загрузить сайт. Обновите страницу.</p>'; });
+})();
+</script>
+</body>
+</html>

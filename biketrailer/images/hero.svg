@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Велосипед с детским прицепом на прогулке за городом">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE6FF"/><stop offset=".55" stop-color="#E6F6FF"/><stop offset="1" stop-color="#FFF6DC"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset=".45" stop-color="#FFD54A"/><stop offset=".6" stop-color="#FFE48A" stop-opacity=".7"/><stop offset="1" stop-color="#FFF3C4" stop-opacity="0"/></radialGradient>
+<pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0L6 6M6 0L0 6" stroke="#0E5E33" stroke-width=".8" opacity=".35"/></pattern>
+</defs>
+<rect width="1200" height="700" fill="url(#sky)"/>
+<circle cx="980" cy="150" r="120" fill="url(#sun)"/>
+<g fill="#fff" opacity=".9"><ellipse cx="200" cy="120" rx="70" ry="22"/><ellipse cx="240" cy="105" rx="40" ry="22"/><ellipse cx="760" cy="80" rx="60" ry="18"/><ellipse cx="790" cy="68" rx="32" ry="18"/></g>
+<g fill="none" stroke="#5B6B7A" stroke-width="2.5" stroke-linecap="round"><path d="M330 200q8-8 16 0q8-8 16 0"/><path d="M372 180q6-6 12 0q6-6 12 0"/></g>
+<path d="M0 470Q180 400 360 450T720 430T1050 440T1200 420V700H0Z" fill="#B9E4B5"/>
+<path d="M0 520Q240 470 480 515T900 500T1200 505V700H0Z" fill="#86CF7E"/>
+<g>
+<rect x="95" y="440" width="10" height="80" fill="#8A5A2B"/><circle cx="100" cy="425" r="42" fill="#3FA65A"/><circle cx="78" cy="448" r="28" fill="#4DB866"/>
+<rect x="195" y="465" width="8" height="60" fill="#8A5A2B"/><circle cx="199" cy="452" r="30" fill="#5BC173"/>
+<rect x="1040" y="430" width="11" height="90" fill="#8A5A2B"/><path d="M1045 300L1100 450H990Z" fill="#2E8B57"/><path d="M1045 350L1110 480H980Z" fill="#37A063"/>
+<rect x="1130" y="455" width="8" height="60" fill="#8A5A2B"/><circle cx="1134" cy="440" r="32" fill="#4DB866"/>
+</g>
+<path d="M0 600Q300 560 600 600T1200 590V700H0Z" fill="#6FC46A"/>
+<path d="M-20 700Q380 650 600 640T1220 600V640Q900 650 640 668T-20 720Z" fill="#F3E2B3"/>
+<g fill="#fff"><circle cx="120" cy="620" r="4"/><circle cx="160" cy="640" r="3"/><circle cx="1000" cy="630" r="4"/><circle cx="1080" cy="615" r="3"/></g>
+<g fill="#FF6B6B"><circle cx="140" cy="632" r="4"/><circle cx="1040" cy="640" r="4"/></g>
+<g fill="#FFC531"><circle cx="100" cy="645" r="3.5"/><circle cx="1060" cy="628" r="3.5"/></g>
+<g transform="translate(610 646) scale(.86)">
+  <!-- flag -->
+  <path d="M-198 -40L-222 -262" stroke="#3A3F47" stroke-width="3"/>
+  <path d="M-222 -262L-170 -248L-219 -228Z" fill="#FF7A1A"/>
+  <!-- tow bar -->
+  <path d="M-62 -40L-10 -46L0 -48" stroke="#3A3F47" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <!-- trailer body -->
+  <path d="M-58 -26L-70 -108Q-78 -146 -122 -148L-182 -146Q-206 -144 -206 -116L-206 -26Z" fill="#16A34A"/>
+  <path d="M-80 -104Q-86 -130 -120 -132L-176 -130Q-190 -129 -190 -112L-190 -66L-80 -66Z" fill="#E9FFF0"/>
+  <circle cx="-118" cy="-90" r="15" fill="#F2C29B"/>
+  <path d="M-134 -94Q-133 -112 -118 -113Q-102 -112 -101 -94Z" fill="#FFC531"/>
+  <circle cx="-112" cy="-88" r="1.8" fill="#2B2B2B"/>
+  <path d="M-114 -82q3 3 7 0" stroke="#2B2B2B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <path d="M-134 -66Q-134 -76 -118 -76Q-102 -76 -102 -66Z" fill="#2F8FE0"/>
+  <path d="M-80 -104Q-86 -130 -120 -132L-176 -130Q-190 -129 -190 -112L-190 -66L-80 -66Z" fill="url(#mesh)"/>
+  <path d="M-206 -60H-60" stroke="#0E7A38" stroke-width="5"/>
+  <rect x="-200" y="-34" width="12" height="8" rx="2" fill="#FF3B3B"/>
+  <!-- trailer wheel -->
+  <circle cx="-132" cy="-34" r="30" fill="none" stroke="#24292F" stroke-width="7"/>
+  <g stroke="#9AA4AE" stroke-width="1.5"><path d="M-132 -62V-6M-160 -34H-104M-152 -54L-112 -14M-112 -54L-152 -14"/></g>
+  <circle cx="-132" cy="-34" r="5" fill="#24292F"/>
+  <!-- bike wheels -->
+  <g fill="none" stroke="#24292F" stroke-width="7"><circle cx="0" cy="-48" r="46"/><circle cx="152" cy="-48" r="46"/></g>
+  <g stroke="#9AA4AE" stroke-width="1.5"><path d="M0 -92V-4M-44 -48H44M-31 -79L31 -17M31 -79L-31 -17"/><path d="M152 -92V-4M108 -48H196M121 -79L183 -17M183 -79L121 -17"/></g>
+  <!-- frame -->
+  <g stroke="#FF7A1A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M0 -48L64 -46L44 -128Z"/><path d="M44 -128L134 -132L64 -46"/><path d="M134 -132L152 -48"/>
+  </g>
+  <path d="M136 -132L130 -150L146 -154" stroke="#24292F" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M44 -128V-138" stroke="#24292F" stroke-width="5"/>
+  <path d="M28 -140H58" stroke="#24292F" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="64" cy="-46" r="11" fill="none" stroke="#24292F" stroke-width="4"/>
+  <circle cx="0" cy="-48" r="5" fill="#24292F"/><circle cx="152" cy="-48" r="5" fill="#24292F"/>
+  <!-- rider -->
+  <path d="M48 -146L86 -110L72 -38" stroke="#1F3A68" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M46 -144L94 -112L60 -52" stroke="#284B85" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M60 -52h14M72 -38h14" stroke="#24292F" stroke-width="6" stroke-linecap="round"/>
+  <path d="M46 -146L100 -208" stroke="#2F8FE0" stroke-width="20" stroke-linecap="round"/>
+  <path d="M100 -206L124 -182L140 -154" stroke="#2F8FE0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <circle cx="141" cy="-153" r="5" fill="#F2C29B"/>
+  <circle cx="113" cy="-230" r="17" fill="#F2C29B"/>
+  <path d="M94 -234Q96 -256 116 -256Q134 -254 134 -236Z" fill="#FF7A1A"/>
+  <circle cx="122" cy="-229" r="2" fill="#2B2B2B"/>
+</g>
+</svg>
