@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BikeTrailer Moscow — велоприцепы для отдыха всей семьёй</title>
-<meta name="description" content="Велоприцепы для детей, вещей и собак в Москве. Подходят к любому велосипеду, складываются, доставка по Москве и области.">
+<meta name="description" content="Прицепы-домики (кемперы) для велосипеда в Москве. Спальное место, столик, солнечная панель. Доставка по Москве и области.">
 <meta name="theme-color" content="#F6FBF3">
 <meta property="og:title" content="BikeTrailer Moscow — велоприцепы для всей семьи">
-<meta property="og:description" content="Детские, грузовые прицепы и прицепы для собак. Цепляете к велосипеду и едете за город.">
+<meta property="og:description" content="Прицепы-домики для велосипеда. Цепляете, едете за город и ночуете на природе.">
 <meta property="og:image" content="/images/og.png">
 <link rel="icon" href="/images/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/icon.png">
@@ -189,7 +189,7 @@ dialog.adm{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max
 <script>
 (function(){
 let SAVED = null;
-const CATS = {kids:"Детские", stroller:"2 в 1 с коляской", cargo:"Грузовые", pet:"Для собак", other:"Другое"};
+const CATS = {bike:"Для велосипеда", ebike:"Для электровелосипеда", big:"Большие кемперы", other:"Другое"};
 
 /* Small drawings of a trailer, shown until the owner adds a photo */
 function art(cat){
@@ -247,12 +247,12 @@ function renderSite(S){
     <div class="grid" id="grid"></div>
   </section>
   <section>
-    <h2>Почему с прицепом удобно</h2>
+    <h2>Почему прицеп-домик удобно</h2>
     <div class="why">
-      <div><i>🛡️</i><b>Безопасно для детей</b><span>Ремни, рама-каркас, флажок и светоотражатели.</span></div>
-      <div><i>🚲</i><b>К любому велосипеду</b><span>Сцепка крепится к заднему колесу за пару минут.</span></div>
-      <div><i>🧳</i><b>Складывается</b><span>Помещается в багажник машины и на балкон.</span></div>
-      <div><i>🌳</i><b>Весь день на природе</b><span>Дети, еда, вещи и собака едут с вами.</span></div>
+      <div><i>🛏️</i><b>Своя кровать на природе</b><span>Внутри спальное место с матрасом, не нужна палатка.</span></div>
+      <div><i>🚲</i><b>Едет за велосипедом</b><span>Сцепка крепится к велосипеду или электровелосипеду за пару минут.</span></div>
+      <div><i>☀️</i><b>Солнечная панель</b><span>Свет и зарядка телефона без розетки.</span></div>
+      <div><i>🌳</i><b>Ночуйте где хотите</b><span>Речка, лес, поле: остановились и уже дома.</span></div>
     </div>
   </section>
   <section>
@@ -334,7 +334,7 @@ function renderSite(S){
     $("#sTitle").textContent = p.name;
     $("#sPrice").innerHTML = priceHTML(p);
     $("#sDesc").textContent = p.desc || "";
-    $("#sSpec").innerHTML = [["Вид", CATS[p.cat]], ["Мест", p.seats], ["Нагрузка", p.load], ["Вес прицепа", p.weight]]
+    $("#sSpec").innerHTML = [["Вид", CATS[p.cat]], ["Спальных мест", p.seats], ["Нагрузка", p.load], ["Вес прицепа", p.weight]]
       .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
     const box = $("#sCols"); box.innerHTML = "";
     const cols = (p.colors||[]).filter(Boolean);
@@ -532,7 +532,7 @@ function drawList(body){
   body.querySelectorAll("[data-dn]").forEach(b => b.onclick = () => { const i = +b.dataset.dn; [P[i+1], P[i]] = [P[i], P[i+1]]; mark(); draw(); });
   body.querySelectorAll("[data-ed]").forEach(b => b.onclick = () => { editing = +b.dataset.ed; draw(); });
   $("#addP").onclick = () => {
-    P.push({id: "p" + Date.now().toString(36), cat: "kids", name: "", price: 0, seats: "", load: "", weight: "", colors: [], desc: "", photos: []});
+    P.push({id: "p" + Date.now().toString(36), cat: "bike", name: "", price: 0, seats: "", load: "", weight: "", colors: [], desc: "", photos: []});
     editing = P.length - 1; mark(); draw();
   };
 }
@@ -552,7 +552,7 @@ function drawEditor(body, idx){
       <label class="fld"><span>Старая цена, ₽</span><input data-k="old" type="number" inputmode="numeric" min="0" value="${p.old || ""}"><small>Для скидки, иначе пусто</small></label>
     </div>
     <div class="two">
-      <label class="fld"><span>Мест</span><input data-k="seats" value="${esc(p.seats)}" placeholder="2 ребёнка"></label>
+      <label class="fld"><span>Мест</span><input data-k="seats" value="${esc(p.seats)}" placeholder="2 человека"></label>
       <label class="fld"><span>Нагрузка</span><input data-k="load" value="${esc(p.load)}" placeholder="до 40 кг"></label>
     </div>
     <div class="two">
